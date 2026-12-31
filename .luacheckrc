@@ -7,9 +7,10 @@ ignore = {
 }
 
 globals = {
-    "MyAddon",
-    "MyAddonDB",
-    "SLASH_MYADDON1",
+    "ColorTheory",
+    "ColorTheoryDB",
+    "SLASH_COLORTHEORY1",
+    "SLASH_COLORTHEORY2",
     "SlashCmdList",
 }
 
@@ -22,9 +23,11 @@ read_globals = {
     "EnumerateFrames",
     "EventUtil",
     "GameTooltip",
+    "GetCursorPosition",
     "GetMinimapShape",
     "GetMouseFoci",
     "InCombatLockdown",
+    "Minimap",
     "ReloadUI",
     "UIParent",
     "UISpecialFrames",

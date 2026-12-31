@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: ColorTheory
+## Notes: Graphic design color theory harmonies (60-30-10 rule) for outfits, UI, and design.
+## Author: mokilok
+## Version: 1.0.0
+## IconTexture: Interface\Icons\INV_Misc_Gem_Pearl_05
+## SavedVariables: ColorTheoryDB
+
+ColorTheory.lua
+ColorTheoryUI.lua

@@ -16,6 +16,7 @@ help: ## Show available targets
 test: ## Run off-client static checks (plus luacheck if installed)
 	@test -n "$(ADDON)" || { echo "ERROR: Could not find <AddonName>/<AddonName>.toc"; exit 1; }
 	$(PYTHON) scripts/verify_addon.py "$(ADDON)"
+	@if command -v lua5.1 >/dev/null 2>&1; then lua5.1 "$(ADDON)/ColorTheory.lua" --test; fi
 	@if command -v luacheck >/dev/null 2>&1; then luacheck "$(ADDON)"; else echo "NOTE: luacheck not installed (skipping Lua lint)"; fi
 
 install: test ## Verify and sync addon to WoW AddOns directory
