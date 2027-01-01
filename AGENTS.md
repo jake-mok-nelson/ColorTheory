@@ -2,6 +2,8 @@
 
 Instructions for coding agents working in the **ColorTheory** World of Warcraft addon repository (`## Interface: 16001`).
 
+> **Keep `AGENTS.md` current:** Whenever changes alter files, commands, SavedVariables, or tooling—or whenever you spot drift against the repo—update `AGENTS.md` in the same change.
+
 ## Repository Structure
 - `ColorTheory/` — **Clean shipping addon folder.** Contains only `.toc`, `.lua`, `.xml`, `.tga`, `.blp`, `.ttf`, `.otf`, plus `OFL.txt`/`LICENSE*` if bundled. Never place scripts, screenshots, PNGs, JPGs, or scratch files here.
   - `ColorTheory/ColorTheory.toc` — Manifest (`## Interface: 16001`, `## SavedVariables: ColorTheoryDB`).
