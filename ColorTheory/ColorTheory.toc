@@ -2,9 +2,10 @@
 ## Title: ColorTheory
 ## Notes: Graphic design color theory harmonies (60-30-10 rule) for outfits, UI, and design.
 ## Author: mokilok
-## Version: 1.0.0
+## Version: 1.1.1
 ## IconTexture: Interface\Icons\INV_Misc_Gem_Pearl_05
 ## SavedVariables: ColorTheoryDB
+## X-Curse-Project-ID: 1929196
 
 ColorTheory.lua
 ColorTheoryUI.lua

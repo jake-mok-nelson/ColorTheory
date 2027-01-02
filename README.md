@@ -1,10 +1,12 @@
 # ColorTheory
 
-Lightweight World of Warcraft addon (`## Interface: 16001`) displaying graphic-design color theory harmonies (**Complementary**, **Analogous**, **Split-Complementary**, **Triadic**, and **Metals & Trim**) using a traditional RYB color wheel and the 60-30-10 rule.
+Lightweight World of Warcraft addon (`## Interface: 16001`) displaying color theory harmonies (**Complementary**, **Analogous**, **Split-Complementary**, **Triadic**, and **Metals & Trim**) using **RYB** or perceptual **OKLCH** color wheels and the 60-30-10 rule.
 
 ## Features
-- **16 curated base swatches:** 12 RYB color-wheel hues plus 4 neutrals (Ivory, Silver, Charcoal, Brown).
-- **5 harmony rows per color:** Shows 60% Dominant, 30% Secondary, and 10% Accent swatches with color names and `#RRGGBB` hex tooltips.
+- **16 curated base swatches:** 12 wheel hues plus 4 neutrals (Ivory, Silver, Charcoal, Brown) with high-visibility borders.
+- **RYB & OKLCH modes + character tones:** Toggle between classic artist (`RYB`) and perceptually uniform (`OKLCH`) harmonies, plus `Standard`, `Muted`, and `Deep` tone presets.
+- **Value hierarchy & proportional 60-30-10 bars:** Separates 60% / 30% / 10% roles in OKLab lightness, displays a proportional 60-30-10 strip per row, and includes a photometric **Grayscale (Y)** preview.
+- **Contrast, CVD checks & copy bar:** Shows max row WCAG contrast ratio, flags deutan/protan collisions (`!CVD`), and populates `#RRGGBB` and `|cffRRGGBB` copy boxes when you click any swatch.
 - **Draggable minimap icon** (supports round and square minimaps) and `Esc` to close.
 
 ## Slash Commands

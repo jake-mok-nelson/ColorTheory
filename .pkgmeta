@@ -1,5 +1,8 @@
 package-as: ColorTheory
 
+move-folders:
+  ColorTheory/ColorTheory: ColorTheory
+
 ignore:
   - .github
   - .gitignore

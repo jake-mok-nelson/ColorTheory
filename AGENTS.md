@@ -6,14 +6,15 @@ Instructions for coding agents working in the **ColorTheory** World of Warcraft 
 
 ## Repository Structure
 - `ColorTheory/` — **Clean shipping addon folder.** Contains only `.toc`, `.lua`, `.xml`, `.tga`, `.blp`, `.ttf`, `.otf`, plus `OFL.txt`/`LICENSE*` if bundled. Never place scripts, screenshots, PNGs, JPGs, or scratch files here.
-  - `ColorTheory/ColorTheory.toc` — Manifest (`## Interface: 16001`, `## SavedVariables: ColorTheoryDB`).
-  - `ColorTheory/ColorTheory.lua` — Pure RYB color-wheel math, 16 base presets, 60-30-10 harmony generator, and `ns.RunSelfTests()` (runs standalone under `lua5.1 --test` and in-game via `/palette test`).
-  - `ColorTheory/ColorTheoryUI.lua` — Movable UI (`ColorTheoryFrame`), minimap toggle (`ColorTheoryMinimapButton`), and `/colortheory` / `/palette` slash commands.
+  - `ColorTheory/ColorTheory.toc` — Manifest (`## Interface: 16001`, `## SavedVariables: ColorTheoryDB`, `## X-Curse-Project-ID: 1929196`).
+  - `ColorTheory/ColorTheory.lua` — Pure RYB & OKLCH color-wheel math (with chroma-bisection gamut mapping), smooth yellow lift, 16 base presets, character tone presets (`standard`/`muted`/`deep`), 60-30-10 lightness hierarchy, WCAG contrast & CVD diagnostics, and `ns.RunSelfTests()` (runs standalone under `lua5.1 --test` and in-game via `/palette test`).
+  - `ColorTheory/ColorTheoryUI.lua` — Movable UI (`ColorTheoryFrame`) with `RYB`/`OKLCH` mode toggle, tone cycle, luminance `Grayscale` preview, proportional 60-30-10 bars, contrast/`!CVD` badges, click-to-copy `#RRGGBB`/`|cffRRGGBB` bar, minimap toggle (`ColorTheoryMinimapButton`), and `/colortheory` / `/palette` slash commands.
 - `scripts/verify_addon.py` — Off-client verifier (stdlib only): clean folder, TOC `Interface`/`Version`, exact Linux casing, XML well-formedness, TGA headers, static TTF headers + `cmap` glyph coverage, Lua balance, and `16001` anti-patterns.
 - `scripts/install.sh` — Safely syncs `ColorTheory/` to WoW `AddOns/ColorTheory` (refuses to target `AddOns/` directly or missing parent directories).
 - `Makefile` — Auto-discovers `ColorTheory/ColorTheory.toc` (`test`, `install`, `build`, `clean`).
 - `.luacheckrc` — Lua 5.1 lint config (`ColorTheory`, `ColorTheoryDB`, `SLASH_COLORTHEORY1/2`, `SlashCmdList`).
-- `.github/workflows/ci-release.yml` — Runs `make test` first (fail fast), then headless `wowless` (`elune` taint-aware Lua 5.1, `wowf`), and publishes a serialized GitHub Release ZIP when `## Version:` in `ColorTheory.toc` has no matching `v<version>` tag.
+- `.pkgmeta` — `BigWigsMods/packager` config (`package-as: ColorTheory`, `move-folders: ColorTheory/ColorTheory: ColorTheory` to avoid double-nesting, and `ignore` list).
+- `.github/workflows/ci-release.yml` — Runs `make test` first (fail fast), then headless `wowless` (`elune` taint-aware Lua 5.1, `wowf`; matches `ADDON_LOADED` `true|false`). On `main` push with an unreleased `## Version:` (or manual `v*` tag push), resolves the CurseForge Project ID from `vars.CF_PROJECT_ID` (override) or `## X-Curse-Project-ID:` in `ColorTheory.toc`, creates/pushes an annotated `v<version>` tag, and publishes via `BigWigsMods/packager` `v2.7.0`.
 
 ## Commands
 ```bash
